@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-Hant"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Noto+Serif:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error": "#ba1a1a",
+                    "inverse-surface": "#303031",
+                    "inverse-primary": "#c8c6c5",
+                    "tertiary": "#6c5e06",
+                    "secondary": "#5e5e5d",
+                    "surface-variant": "#e4e2e2",
+                    "on-primary-fixed": "#1c1b1b",
+                    "on-tertiary-fixed": "#211b00",
+                    "inverse-on-surface": "#f2f0f0",
+                    "secondary-fixed": "#e3e2e0",
+                    "on-secondary-container": "#626361",
+                    "on-tertiary-container": "#493f00",
+                    "on-background": "#1b1c1c",
+                    "on-surface": "#1b1c1c",
+                    "surface": "#fbf9f9",
+                    "on-error-container": "#93000a",
+                    "on-primary-container": "#858383",
+                    "on-error": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "secondary-container": "#e0dfde",
+                    "surface-container": "#efeded",
+                    "surface-container-lowest": "#ffffff",
+                    "on-surface-variant": "#444748",
+                    "primary-fixed-dim": "#c8c6c5",
+                    "primary-container": "#1c1b1b",
+                    "primary": "#000000",
+                    "surface-tint": "#5f5e5e",
+                    "on-primary": "#ffffff",
+                    "outline": "#747878",
+                    "tertiary-fixed-dim": "#dac769",
+                    "tertiary-container": "#bdab51",
+                    "surface-container-low": "#f5f3f3",
+                    "secondary-fixed-dim": "#c7c6c5",
+                    "on-secondary-fixed-variant": "#464746",
+                    "tertiary-fixed": "#f7e382",
+                    "surface-bright": "#fbf9f9",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed": "#1a1c1b",
+                    "surface-dim": "#dbdad9",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed-variant": "#474646",
+                    "primary-fixed": "#e5e2e1",
+                    "outline-variant": "#c4c7c7",
+                    "on-tertiary-fixed-variant": "#524700",
+                    "background": "#fbf9f9",
+                    "surface-container-highest": "#e4e2e2",
+                    "surface-container-high": "#e9e8e7"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "section-gap": "120px",
+                    "margin-x": "64px",
+                    "unit": "8px",
+                    "gutter": "24px",
+                    "container-max": "1440px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Noto Serif"],
+                    "label-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "nav-link": ["Inter"],
+                    "headline-lg": ["Noto Serif"],
+                    "display-xl": ["Noto Serif"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "1.3", "letterSpacing": "0.02em", "fontWeight": "400"}],
+                    "label-sm": ["11px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0.01em", "fontWeight": "300"}],
+                    "nav-link": ["13px", {"lineHeight": "1", "letterSpacing": "0.15em", "fontWeight": "500"}],
+                    "headline-lg": ["40px", {"lineHeight": "1.2", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "display-xl": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0.01em", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            font-size: 20px;
+        }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #e4e2e2; border-radius: 2px; }
+        .product-accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out; }
+        .product-accordion-item:focus-within .product-accordion-content { max-height: 500px; }
+        .product-accordion-item:focus-within .icon-rotate { transform: rotate(180deg); }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md selection:bg-secondary-container">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-md border-b border-primary/10">
+<div class="flex justify-between items-center w-full px-margin-x h-20 max-w-container-max mx-auto">
+<div class="flex-1 hidden md:flex gap-8">
+<a class="font-nav-link text-nav-link uppercase tracking-[0.15em] text-on-surface-variant hover:text-primary transition-colors duration-300 pb-1 border-b border-primary" href="#">系列</a>
+<a class="font-nav-link text-nav-link uppercase tracking-[0.15em] text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">上衣</a>
+<a class="font-nav-link text-nav-link uppercase tracking-[0.15em] text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">飾品</a>
+<a class="font-nav-link text-nav-link uppercase tracking-[0.15em] text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">永續理念</a>
+</div>
+<div class="flex-1 flex justify-center">
+<h1 class="font-headline-md text-headline-md tracking-[0.2em] text-primary">AURELIA</h1>
+</div>
+<div class="flex-1 flex justify-end items-center gap-6">
+<button class="material-symbols-outlined hover:opacity-70 transition-opacity duration-300" data-icon="search">search</button>
+<button class="material-symbols-outlined hover:opacity-70 transition-opacity duration-300" data-icon="shopping_bag">shopping_bag</button>
+<button class="material-symbols-outlined hover:opacity-70 transition-opacity duration-300" data-icon="person">person</button>
+</div>
+</div>
+</header>
+<main class="pt-32 pb-section-gap max-w-container-max mx-auto px-margin-x">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Product Image Section -->
+<div class="md:col-span-7 flex flex-row gap-4">
+<div class="hidden md:flex flex-col gap-4 w-24 flex-shrink-0">
+<div class="aspect-[3/4] bg-surface-container-high overflow-hidden cursor-pointer border border-primary/5">
+<img class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" data-alt="A professional fashion photograph of a high-quality minimalist wool blazer in charcoal gray hanging against a neutral cream-colored textured wall. The lighting is soft and diffuse, highlighting the premium weave of the fabric. The aesthetic is clean, upscale, and focuses on the structural details of the lapel and stitching in a luxury boutique setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAA9xP8esligcglOGNTm44avO4reR2U7pC-jovnmCNv-AczkVW6qVgAcV0hCyrsS_G0eDrg8XKMa6LSMICTdlI_W5v5fnpRKjyPvKHl6ptK7ZLmVyGjrtaCBcFdOGTO3-KuH2tXj_pHQGr-rRbYOstOdd3kTbkzYhDtkOkVjcyW7MV7g7YVpvlgKIxBO-Sh9aqqDzeyrBdzu3V5G_MUWCiQyJRQbs7K6liuWH8r2Zwpo0oBVWIBWQltY_pUqMwUXQS1zkyi-VTtgfrO"/>
+</div>
+<div class="aspect-[3/4] bg-surface-container-high overflow-hidden cursor-pointer border border-primary/5">
+<img class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" data-alt="A detailed close-up shot of a minimalist wool blazer sleeve and cuff showing the precise stitching and high-end horn buttons. The color is a sophisticated charcoal gray with a subtle matte finish. Soft natural light creates gentle shadows that emphasize the texture of the sustainable wool material. The mood is quiet luxury and meticulous craftsmanship." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSB7CO6GiX8Z42yc2Oq9bQycUjZMObwO9JOKF32zdEOZn0DN3DZYvnBC6BABepVfjkf99zDpnMBEJhvRPxbE17D79_6w_1dmxrgCRMkV02GQacPpD2pirhMiJsWXCQ1tbJyBADOfrv8rlbHpMzgOdQFJFLpFQB9b2LPcjmVwavAulN4pjie2bFXUhzyZOSpzyFUklij5Q9NuicAkMkNAYgDFp_tIEqQ34aKSDaGZ7qDjo0nZFg4i0BB_UgUuUVJdQ487ArFWCVUwmQ"/>
+</div>
+<div class="aspect-[3/4] bg-surface-container-high overflow-hidden cursor-pointer border border-primary/5">
+<img class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" data-alt="The back view of a minimalist wool blazer on a high-fashion model standing in a bright, minimalist art gallery. The model is turned slightly, showcasing the elegant drape and clean silhouette of the garment. The lighting is cinematic yet natural, emphasizing the premium quality of the tailoring and the high-contrast black and white palette of the room." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkjqDX26qycVqKvjUaBkOiQJAww6j3hbM2rwKr6qTnfSfQ49kMgi2FrY73uYGbaFX1N8xY6mSRoc5Wh1efF6ALug8Xypfev4PvCfEPvoLxMPRKpaP8DuGib751EQ3nYX_nzYWafy4gBV4zOOKq6EB3odAJYS0jf-s5yHJw7bqB9iQNv9NU6KOcg8Ur4zrCai8ZUUAJEmyT_ck-xOgFydgJBCW2XDN5E_Gu5Ttody1wP4prSICNLtwbnc40mJNBVxvzzRg_YjmKFvjY"/>
+</div>
+<div class="aspect-[3/4] bg-surface-container-high overflow-hidden cursor-pointer border border-primary/5">
+<img class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" data-alt="A lifestyle shot of the AURELIA wool blazer paired with cream linen trousers, draped over a modern sculptural chair. The setting is a sun-drenched minimalist interior with wide wooden floors and white walls. The composition is editorial and artistic, evoking a sense of calm sophistication and high-end sustainable living." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsfuVxRfdbcAoCfCcrx_W_pkaVi6wAAh3BdHOQWoyuX0EZV445OsjycVECTGPzKNRQw3dFu6Ul3oRJapkHfgnpNeRAGXk2jSqONOOlfGXLgV2QfHsWlNEbsPXVgn1wfOrsPaU77Lzx1vLMTC02YOYcK5bNzgYpmDmFLOxHVt4TMrQw1JWgANg4glH_YtAJmfbZsksrI9_KAL17lZXfCiDeu27GZZpFJbl2XQWteSwMAtgr6FflaG1aarvlVpx-r01M5WQ4OvEmQWDC"/>
+</div>
+</div>
+<div class="flex-grow aspect-[3/4] bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A full-length editorial fashion photograph of a female model wearing the AURELIA 極簡羊毛西裝外套 in dark gray. She is posed elegantly in a high-key minimalist studio with soft, even lighting that celebrates the garment's sharp tailoring and refined wool texture. The color palette is monochrome and sophisticated, reflecting a quiet luxury aesthetic with deep blacks and soft ivories." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOoojXU2arDmQzDIwH3onIWq5ZYkFURMMAUl9PB0QGB9hZknTKqHpO93PjySe3wAuGEqwRxFoDL5qC_DjrSNpgieRaXFZJYZiBN3c05j_5byre-myTheB9XWNlw6lwd1UCbnkx486p37yyFjmI-ahJ1_3u9AKN8xGA8X9rEBWvkeMyOj8lQ6c7qRpIGqMWloPQDuEPQBm-mdt8q1uC4XodmhPy_hJGdedeaDWMYRDkhTgHFcS1QNt_n-oIjLsMWf1xMcNVT10q2l6C"/>
+</div>
+</div>
+<!-- Product Info Section -->
+<div class="md:col-span-5 flex flex-col pt-4 md:pt-0">
+<nav class="flex mb-8 text-on-surface-variant/60 font-label-sm text-label-sm uppercase tracking-widest">
+<a class="hover:text-primary transition-colors" href="#">HOME</a>
+<span class="mx-2">/</span>
+<a class="hover:text-primary transition-colors" href="#">COLLECTION</a>
+<span class="mx-2">/</span>
+<span class="text-primary">極簡羊毛西裝外套</span>
+</nav>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-2">極簡羊毛西裝外套</h2>
+<p class="font-body-lg text-body-lg text-secondary mb-8">AURELIA CLASSIC COLLECTION</p>
+<div class="font-headline-md text-headline-md text-primary mb-12">NT$ 4,200</div>
+<div class="mb-10">
+<div class="flex justify-between items-center mb-4">
+<span class="font-label-sm text-label-sm text-on-surface uppercase tracking-widest">Color / 顏色</span>
+<span class="font-label-sm text-label-sm text-secondary uppercase">Charcoal Gray</span>
+</div>
+<div class="flex gap-4">
+<button class="w-8 h-8 rounded-full bg-[#3e3e3e] border border-primary ring-offset-2 ring-1 ring-primary"></button>
+<button class="w-8 h-8 rounded-full bg-[#1b1b1b] border border-primary/10 hover:ring-1 hover:ring-primary ring-offset-2 transition-all"></button>
+<button class="w-8 h-8 rounded-full bg-[#f5f2e8] border border-primary/10 hover:ring-1 hover:ring-primary ring-offset-2 transition-all"></button>
+</div>
+</div>
+<div class="mb-10">
+<div class="flex justify-between items-center mb-4">
+<span class="font-label-sm text-label-sm text-on-surface uppercase tracking-widest">Size / 尺寸</span>
+<a class="font-label-sm text-label-sm text-secondary hover:text-primary underline transition-colors" href="#">尺寸對照表</a>
+</div>
+<div class="grid grid-cols-4 gap-2">
+<button class="py-3 border border-primary/10 font-nav-link text-nav-link hover:border-primary transition-colors">S</button>
+<button class="py-3 border border-primary font-nav-link text-nav-link bg-surface-container">M</button>
+<button class="py-3 border border-primary/10 font-nav-link text-nav-link hover:border-primary transition-colors">L</button>
+<button class="py-3 border border-primary/10 font-nav-link text-nav-link hover:border-primary transition-colors">XL</button>
+</div>
+</div>
+<div class="mb-12">
+<span class="block font-label-sm text-label-sm text-on-surface uppercase tracking-widest mb-4">Quantity / 數量</span>
+<div class="flex items-center border border-primary/10 w-32 h-12">
+<button class="flex-1 h-full flex items-center justify-center hover:bg-surface-container-low transition-colors"><span class="material-symbols-outlined">remove</span></button>
+<span class="flex-1 h-full flex items-center justify-center font-body-md">1</span>
+<button class="flex-1 h-full flex items-center justify-center hover:bg-surface-container-low transition-colors"><span class="material-symbols-outlined">add</span></button>
+</div>
+</div>
+<div class="flex flex-col gap-4 mb-16">
+<button class="w-full h-14 bg-primary text-on-primary font-nav-link text-nav-link tracking-[0.2em] hover:opacity-90 transition-opacity">加入購物車</button>
+<button class="w-full h-14 border border-primary text-primary font-nav-link text-nav-link tracking-[0.2em] hover:bg-primary hover:text-on-primary transition-all">立即購買</button>
+</div>
+<!-- Product Details Accordion -->
+<div class="border-t border-primary/10">
+<div class="product-accordion-item border-b border-primary/10 group" tabindex="0">
+<div class="flex justify-between items-center py-6 cursor-pointer">
+<span class="font-nav-link text-nav-link tracking-widest">商品詳情</span>
+<span class="material-symbols-outlined icon-rotate transition-transform duration-300">expand_more</span>
+</div>
+<div class="product-accordion-content">
+<div class="pb-8 text-secondary font-body-md text-body-md leading-relaxed">
+                                這款極簡羊毛西裝外套展現了 AURELIA 對剪裁藝術的極致追求。選用頂級永續羊毛面料，結構精準而輕盈，適合各種正式與休閒場合。寬鬆而不失挺括的廓形，展現出現代女性的從容與自信。
+                            </div>
+</div>
+</div>
+<div class="product-accordion-item border-b border-primary/10 group" tabindex="0">
+<div class="flex justify-between items-center py-6 cursor-pointer">
+<span class="font-nav-link text-nav-link tracking-widest">材質與保養</span>
+<span class="material-symbols-outlined icon-rotate transition-transform duration-300">expand_more</span>
+</div>
+<div class="product-accordion-content">
+<div class="pb-8 text-secondary font-body-md text-body-md leading-relaxed">
+                                100% 認證有機羊毛。建議乾洗以維持版型。請低溫熨燙，避免陽光直射存放。
+                            </div>
+</div>
+</div>
+<div class="product-accordion-item border-b border-primary/10 group" tabindex="0">
+<div class="flex justify-between items-center py-6 cursor-pointer">
+<span class="font-nav-link text-nav-link tracking-widest">運送與退貨</span>
+<span class="material-symbols-outlined icon-rotate transition-transform duration-300">expand_more</span>
+</div>
+<div class="product-accordion-content">
+<div class="pb-8 text-secondary font-body-md text-body-md leading-relaxed">
+                                我們提供全球免運費服務。自收到商品之日起 14 天內，保持商品完好即可申請退換貨。
+                            </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Recommended Section -->
+<section class="mt-section-gap">
+<h3 class="font-headline-lg text-headline-lg text-primary text-center mb-16 tracking-widest">您可能也會喜歡</h3>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-gutter">
+<!-- Item 1 -->
+<div class="group cursor-pointer">
+<div class="aspect-[3/4] bg-surface-container overflow-hidden mb-6">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A minimalist high-fashion editorial shot of a fluid silk dress in champagne gold. The dress is showcased in a studio with soft overhead lighting, creating subtle glimmers on the luxury fabric. The background is a clean neutral tone. The overall feel is elegant and serene, consistent with high-end boutique aesthetics." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWcaU9nZyxUNeNSGF0V21qEkSFXtMh9TUfituqTnPE_ejOdMJHqhoLTyL0CyZghstvRkXWXy5GrhDOFAzqlMJjc83pb5g90B4ZrgAjoSkBgZ_VigiFk3f74oB21y_GkicPBIMyGZ4Q7SeYxVEd3wM5seUcfNYQZtm6V4rU-Gz-jvoS6xC431Ba0l7E9ADiNOdl3pPX4MtHNn0hYuJX4slAjjO5omBP0qLbmZscXT9UQzdFr22yFPpmS-U0ssEkCqslbEN2OBEOGkxh"/>
+</div>
+<h4 class="font-body-md text-body-md text-primary mb-1">真絲連身裙</h4>
+<p class="font-label-sm text-label-sm text-secondary">NT$ 6,800</p>
+</div>
+<!-- Item 2 -->
+<div class="group cursor-pointer">
+<div class="aspect-[3/4] bg-surface-container overflow-hidden mb-6">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Product shot of relaxed-fit linen trousers in a soft ivory shade. The lighting is bright and airy, reflecting a morning sun aesthetic in a minimalist apartment setting with light oak floors. The fabric's natural texture is visible, emphasizing its sustainable and breathable quality. High-contrast, clean composition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBX3ybDXTqDzHo3YM4zVJrAc4PVdLE--cYeW8gHNkRM37-RtDdpqZDZJksFZn91885qHlzCrCpebzbYVA4hSEi2GyVo43mhVWdMsCdfUraZn4puEE0VffNl_DwD7ukWuwe07pFdESMnDUpOKNpcHHkkcPSY0BRWPm4HquU7AYV0dTPyXMvMc_5Nm5L-o30TTRbaEQvHd3ImLEY9_qgICwFPCdhMRp1hBXmzZr1xUrnOL0pN0i8df0U1hpq0VB-hSbOTAldx8x5B4hhW"/>
+</div>
+<h4 class="font-body-md text-body-md text-primary mb-1">亞麻寬鬆長褲</h4>
+<p class="font-label-sm text-label-sm text-secondary">NT$ 3,500</p>
+</div>
+<!-- Item 3 -->
+<div class="group cursor-pointer">
+<div class="aspect-[3/4] bg-surface-container overflow-hidden mb-6">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A close-up fashion photography shot of a delicate silk camisole in deep charcoal black. The lighting highlights the lustrous sheen of the premium silk and the fine spaghetti straps. The mood is intimate and luxurious, set against a dark, moody background that creates a sophisticated high-fashion look." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZ3NfYepivQIWDKrKXTiT_uCHg3ZAKsQ6x8tU8_skVWm8nx3I-mCu6yWtc9Ss5QgfhEEdOHGwNjycNpxDIzoZk-9uFK-s8uHI01YPeBReEbvU-rps2KxH5DMstN2voADUqi0LSTfPjui9gIxF7HRHFJM6CeUF9FHwANIVUShAu4dFomZVlqH47wFdzNuP9zhRzsotFW202JM-MXz4h5mL5btn7-vfnpgViOidWRvkHgR0bSPuawghUduZ8TUUYIR-FaKe7WLR1N7sJ"/>
+</div>
+<h4 class="font-body-md text-body-md text-primary mb-1">真絲細肩帶上衣</h4>
+<p class="font-label-sm text-label-sm text-secondary">NT$ 2,200</p>
+</div>
+<!-- Item 4 -->
+<div class="group cursor-pointer">
+<div class="aspect-[3/4] bg-surface-container overflow-hidden mb-6">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Editorial portrait of a long cashmere coat in a warm camel tone. The model is standing in a minimalist concrete architectural space, with dramatic directional shadows. The lighting is cinematic, accentuating the soft, luxurious drape of the cashmere. The aesthetic is one of quiet luxury and enduring style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1mDtVot-A1e7zkaTCGUp_HwZ_UFSqLE8pCPdlXie2i3RMB_-3jNUBO-fMus8Zp8Nhef4Hi7-Hu_UJsruRqFimcIrvOnCGJOi8FIveka_xmLdtv_3o16tw7Q2Ai9zogCey-b0KOuX0Etz2sq3f_iP7BWDzCQhSwl6pBGZhChw0KA8OEfRun7uPWDwe6qaJCISGCiN0guxj2i38PovtjKBeNxbRYHn1mq1YiDvolYnhT1biyts45DfLxKqPwVJmhmM3izxtlQv-wmIx"/>
+</div>
+<h4 class="font-body-md text-body-md text-primary mb-1">羊絨長版大衣</h4>
+<p class="font-label-sm text-label-sm text-secondary">NT$ 12,800</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface border-t border-primary/5 w-full pt-section-gap pb-12">
+<div class="flex flex-col items-center w-full px-margin-x max-w-container-max mx-auto text-center">
+<h2 class="font-headline-lg text-headline-lg tracking-widest text-primary mb-8">AURELIA</h2>
+<div class="flex flex-wrap justify-center gap-x-12 gap-y-4 mb-16">
+<a class="font-body-md text-body-md text-secondary hover:text-primary transition-colors duration-300" href="#">隱私條款</a>
+<a class="font-body-md text-body-md text-secondary hover:text-primary transition-colors duration-300" href="#">服務細則</a>
+<a class="font-body-md text-body-md text-secondary hover:text-primary transition-colors duration-300" href="#">門市查詢</a>
+<a class="font-body-md text-body-md text-secondary hover:text-primary transition-colors duration-300" href="#">聯絡我們</a>
+</div>
+<div class="mb-16 flex gap-8">
+<a class="material-symbols-outlined text-secondary hover:text-primary transition-colors" href="#">public</a>
+<a class="material-symbols-outlined text-secondary hover:text-primary transition-colors" href="#">share</a>
+<a class="material-symbols-outlined text-secondary hover:text-primary transition-colors" href="#">mail</a>
+</div>
+<p class="font-body-md text-body-md text-secondary opacity-60">
+                © 2024 AURELIA. 尊崇自然，永續時尚。
+            </p>
+</div>
+</footer>
+</body></html>
